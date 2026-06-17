@@ -10,7 +10,10 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.0",
+    "@mantine/core": "^7.17.8",
+    "@mantine/hooks": "^7.17.8",
     "@mentors-platform/shared": "*",
+    "@tabler/icons-react": "^3.44.0",
     "axios": "^1.6.0",
     "date-fns": "^3.0.0",
     "next": "^14.2.0",
