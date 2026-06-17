@@ -2,8 +2,11 @@
 
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { MantineProvider } from '@mantine/core';
+import { Notifications } from '@mantine/notifications';
+import { ModalsProvider } from '@mantine/modals';
 import { AuthProvider } from '@/lib/auth-context';
 import '@mantine/core/styles.css';
+import '@mantine/notifications/styles.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -17,9 +20,12 @@ const queryClient = new QueryClient({
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <MantineProvider>
-      <QueryClientProvider client={queryClient}>
-        <AuthProvider>{children}</AuthProvider>
-      </QueryClientProvider>
+      <Notifications />
+      <ModalsProvider>
+        <QueryClientProvider client={queryClient}>
+          <AuthProvider>{children}</AuthProvider>
+        </QueryClientProvider>
+      </ModalsProvider>
     </MantineProvider>
   );
 }
