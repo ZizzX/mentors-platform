@@ -1,0 +1,148 @@
+{
+  "common": {
+    "loading": "Жүктелуде...",
+    "save": "Сақтау",
+    "cancel": "Бас тарту",
+    "delete": "Жою",
+    "edit": "Өзгерту",
+    "search": "Іздеу",
+    "noResults": "Нәтиже табылмады"
+  },
+  "nav": {
+    "home": "Басты бет",
+    "mentors": "Менторлар",
+    "dashboard": "Басқару панелі",
+    "login": "Кіру",
+    "register": "Тіркелу",
+    "logout": "Шығу",
+    "becomeMentor": "Ментор болу"
+  },
+  "home": {
+    "title": "Mentors Platform-ға қош келдіңіз",
+    "subtitle": "Өзіңізге лайықты менторды тауып, оқуыңызды жылдамдатыңыз",
+    "browseMentors": "Менторларды қарау",
+    "browseMentorsDesc": "Әр түрлі пәндер бойынша тәжірибелі менторларды табыңыз",
+    "becomeMentor": "Ментор болу",
+    "becomeMentorDesc": "Біліміңізбен бөлісіңіз, кестеңізді орнатыңыз және табыс табыңыз",
+    "getStarted": "Бастау"
+  },
+  "auth": {
+    "login": {
+      "title": "Тіркелгіңізге кіру",
+      "email": "Электрондық пошта",
+      "password": "Құпия сөз",
+      "submit": "Кіру",
+      "loading": "Кіруде...",
+      "noAccount": "Тіркелгіңіз жоқ па?",
+      "createAccount": "Тіркелгі жасау",
+      "error": "Жарамсыз деректер"
+    },
+    "register": {
+      "title": "Тіркелу",
+      "firstName": "Аты",
+      "lastName": "Тегі",
+      "email": "Электрондық пошта",
+      "password": "Құпия сөз",
+      "submit": "Тіркелу",
+      "loading": "Тіркелуде...",
+      "hasAccount": "Тіркелгіңіз бар ма?",
+      "login": "Кіру"
+    }
+  },
+  "mentors": {
+    "title": "Біздің менторлар",
+    "search": "Аты немесе пән бойынша іздеу",
+    "filter": {
+      "subject": "Пән",
+      "minRate": "Мин. баға",
+      "maxRate": "Макс. баға"
+    },
+    "card": {
+      "perHour": "/сағат",
+      "sessions": "сессия",
+      "rating": " рейтинг",
+      "book": "Брондау"
+    }
+  },
+  "dashboard": {
+    "student": {
+      "title": "Студент панелі",
+      "upcomingBookings": "Алдағы брондаулар",
+      "pastBookings": "Өткен брондаулар",
+      "noBookings": "Әлі брондаулар жоқ"
+    },
+    "mentor": {
+      "title": "Ментор панелі",
+      "pendingBookings": "Күтудегі брондаулар",
+      "completedBookings": "Аяқталған сессиялар",
+      "noBookings": "Әлі брондаулар жоқ"
+    }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Әкімші панелі",
+      "totalUsers": "Барлық пайдаланушылар",
+      "totalMentors": "Барлық менторлар",
+      "totalBookings": "Барлық брондаулар",
+      "totalRevenue": "Жалпы табыс",
+      "recentBookings": "Соңғы брондаулар"
+    },
+    "users": {
+      "title": "Пайдаланушыларды басқару",
+      "search": "Аты бойынша іздеу...",
+      "filterRole": "Рөл бойынша сүзу",
+      "columns": {
+        "name": "Аты",
+        "email": "Email",
+        "role": "Рөл",
+        "created": "Жасалған",
+        "actions": "Әрекеттер"
+      }
+    },
+    "mentors": {
+      "title": "Менторларды басқару",
+      "search": "Аты бойынша іздеу...",
+      "columns": {
+        "name": "Аты",
+        "rate": "Баға",
+        "subjects": "Пәндер",
+        "rating": "Рейтинг",
+        "actions": "Әрекеттер"
+      }
+    },
+    "bookings": {
+      "title": "Брондауларды басқару",
+      "filterStatus": "Мәртебе бойынша сүзу",
+      "columns": {
+        "student": "Студент",
+        "mentor": "Ментор",
+        "date": "Күні",
+        "time": "Уақыты",
+        "amount": "Сомасы",
+        "status": "Мәртебе",
+        "actions": "Әрекеттер"
+      }
+    }
+  },
+  "booking": {
+    "status": {
+      "pending": "Күтуде",
+      "confirmed": "Расталған",
+      "completed": "Аяқталған",
+      "cancelled": "Бас тартылған"
+    },
+    "form": {
+      "selectDate": "Күнді таңдаңыз",
+      "selectTime": "Уақытты таңдаңыз",
+      "total": "Барлығы",
+      "book": "Брондау"
+    }
+  },
+  "mentor": {
+    "bio": "Туралы",
+    "subjects": "Пәндер",
+    "availability": "Кесте",
+    "reviews": "Пікірлер",
+    "noReviews": "Әлі пікірлер жоқ"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "common": {
+    "loading": "Загрузка...",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "edit": "Редактировать",
+    "search": "Поиск",
+    "noResults": "Ничего не найдено"
+  },
+  "nav": {
+    "home": "Главная",
+    "mentors": "Менторы",
+    "dashboard": "Панель управления",
+    "login": "Войти",
+    "register": "Регистрация",
+    "logout": "Выйти",
+    "becomeMentor": "Стать ментором"
+  },
+  "home": {
+    "title": "Добро пожаловать на Mentors Platform",
+    "subtitle": "Найдите идеального ментора и ускорьте свое обучение",
+    "browseMentors": "Найти менторов",
+    "browseMentorsDesc": "Откройте для себя опытных менторов по различным предметам",
+    "becomeMentor": "Стать ментором",
+    "becomeMentorDesc": "Поделитесь своими знаниями, установите расписание и заработайте",
+    "getStarted": "Начать"
+  },
+  "auth": {
+    "login": {
+      "title": "Вход в аккаунт",
+      "email": "Электронная почта",
+      "password": "Пароль",
+      "submit": "Войти",
+      "loading": "Вход...",
+      "noAccount": "Нет аккаунта?",
+      "createAccount": "Создать аккаунт",
+      "error": "Неверные учетные данные"
+    },
+    "register": {
+      "title": "Регистрация",
+      "firstName": "Имя",
+      "lastName": "Фамилия",
+      "email": "Электронная почта",
+      "password": "Пароль",
+      "submit": "Зарегистрироваться",
+      "loading": "Регистрация...",
+      "hasAccount": "Уже есть аккаунт?",
+      "login": "Войти"
+    }
+  },
+  "mentors": {
+    "title": "Наши менторы",
+    "search": "Поиск по имени или предмету",
+    "filter": {
+      "subject": "Предмет",
+      "minRate": "Мин. ставка",
+      "maxRate": "Макс. ставка"
+    },
+    "card": {
+      "perHour": "/час",
+      "sessions": "сессий",
+      "rating": "рейтинг",
+      "book": "Забронировать"
+    }
+  },
+  "dashboard": {
+    "student": {
+      "title": "Панель студента",
+      "upcomingBookings": "Предстоящие бронирования",
+      "pastBookings": "Прошлые бронирования",
+      "noBookings": "У вас пока нет бронирований"
+    },
+    "mentor": {
+      "title": "Панель ментора",
+      "pendingBookings": "Ожидающие бронирования",
+      "completedBookings": "Завершенные сессии",
+      "noBookings": "Пока нет бронирований"
+    }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Панель администратора",
+      "totalUsers": "Всего пользователей",
+      "totalMentors": "Всего менторов",
+      "totalBookings": "Всего бронирований",
+      "totalRevenue": "Общая выручка",
+      "recentBookings": "Недавние бронирования"
+    },
+    "users": {
+      "title": "Управление пользователями",
+      "search": "Поиск по имени...",
+      "filterRole": "Фильтр по роли",
+      "columns": {
+        "name": "Имя",
+        "email": "Email",
+        "role": "Роль",
+        "created": "Создан",
+        "actions": "Действия"
+      }
+    },
+    "mentors": {
+      "title": "Управление менторами",
+      "search": "Поиск по имени...",
+      "columns": {
+        "name": "Имя",
+        "rate": "Ставка",
+        "subjects": "Предметы",
+        "rating": "Рейтинг",
+        "actions": "Действия"
+      }
+    },
+    "bookings": {
+      "title": "Управление бронированиями",
+      "filterStatus": "Фильтр по статусу",
+      "columns": {
+        "student": "Студент",
+        "mentor": "Ментор",
+        "date": "Дата",
+        "time": "Время",
+        "amount": "Сумма",
+        "status": "Статус",
+        "actions": "Действия"
+      }
+    }
+  },
+  "booking": {
+    "status": {
+      "pending": "Ожидает",
+      "confirmed": "Подтверждено",
+      "completed": "Завершено",
+      "cancelled": "Отменено"
+    },
+    "form": {
+      "selectDate": "Выберите дату",
+      "selectTime": "Выберите время",
+      "total": "Итого",
+      "book": "Забронировать"
+    }
+  },
+  "mentor": {
+    "bio": "О менторе",
+    "subjects": "Предметы",
+    "availability": "Расписание",
+    "reviews": "Отзывы",
+    "noReviews": "Пока нет отзывов"
+  }
+}

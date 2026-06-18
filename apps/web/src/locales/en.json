@@ -1,0 +1,148 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "noResults": "No results found"
+  },
+  "nav": {
+    "home": "Home",
+    "mentors": "Mentors",
+    "dashboard": "Dashboard",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "becomeMentor": "Become a Mentor"
+  },
+  "home": {
+    "title": "Welcome to Mentors Platform",
+    "subtitle": "Find your perfect mentor and accelerate your learning journey",
+    "browseMentors": "Browse Mentors",
+    "browseMentorsDesc": "Discover experienced mentors across various subjects",
+    "becomeMentor": "Become a Mentor",
+    "becomeMentorDesc": "Share your expertise, set your schedule, and earn",
+    "getStarted": "Get Started"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in to your account",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Sign in",
+      "loading": "Signing in...",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create account",
+      "error": "Invalid credentials"
+    },
+    "register": {
+      "title": "Create account",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Register",
+      "loading": "Registering...",
+      "hasAccount": "Already have an account?",
+      "login": "Sign in"
+    }
+  },
+  "mentors": {
+    "title": "Our Mentors",
+    "search": "Search by name or subject",
+    "filter": {
+      "subject": "Subject",
+      "minRate": "Min rate",
+      "maxRate": "Max rate"
+    },
+    "card": {
+      "perHour": "/hour",
+      "sessions": "sessions",
+      "rating": "rating",
+      "book": "Book"
+    }
+  },
+  "dashboard": {
+    "student": {
+      "title": "Student Dashboard",
+      "upcomingBookings": "Upcoming Bookings",
+      "pastBookings": "Past Bookings",
+      "noBookings": "No bookings yet"
+    },
+    "mentor": {
+      "title": "Mentor Dashboard",
+      "pendingBookings": "Pending Bookings",
+      "completedBookings": "Completed Sessions",
+      "noBookings": "No bookings yet"
+    }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Admin Dashboard",
+      "totalUsers": "Total Users",
+      "totalMentors": "Total Mentors",
+      "totalBookings": "Total Bookings",
+      "totalRevenue": "Total Revenue",
+      "recentBookings": "Recent Bookings"
+    },
+    "users": {
+      "title": "Users Management",
+      "search": "Search by name...",
+      "filterRole": "Filter by role",
+      "columns": {
+        "name": "Name",
+        "email": "Email",
+        "role": "Role",
+        "created": "Created",
+        "actions": "Actions"
+      }
+    },
+    "mentors": {
+      "title": "Mentors Management",
+      "search": "Search by name...",
+      "columns": {
+        "name": "Name",
+        "rate": "Rate",
+        "subjects": "Subjects",
+        "rating": "Rating",
+        "actions": "Actions"
+      }
+    },
+    "bookings": {
+      "title": "Bookings Management",
+      "filterStatus": "Filter by status",
+      "columns": {
+        "student": "Student",
+        "mentor": "Mentor",
+        "date": "Date",
+        "time": "Time",
+        "amount": "Amount",
+        "status": "Status",
+        "actions": "Actions"
+      }
+    }
+  },
+  "booking": {
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "form": {
+      "selectDate": "Select date",
+      "selectTime": "Select time",
+      "total": "Total",
+      "book": "Book"
+    }
+  },
+  "mentor": {
+    "bio": "About",
+    "subjects": "Subjects",
+    "availability": "Availability",
+    "reviews": "Reviews",
+    "noReviews": "No reviews yet"
+  }
+}
