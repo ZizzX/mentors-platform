@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { api, Mentor, Review, Booking } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
 
@@ -10,6 +11,7 @@ const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 export default function MentorProfilePage() {
   const params = useParams();
   const { user } = useAuth();
+  const t = useTranslations('mentor');
   const [mentor, setMentor] = useState<Mentor | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedDate, setSelectedDate] = useState('');
@@ -47,7 +49,7 @@ export default function MentorProfilePage() {
       setSelectedDate('');
       setSelectedSlot(null);
     } catch (err: any) {
-      setBookingError(err.response?.data?.message || 'Failed to book session');
+      setBookingError(err.response?.data?.message || t('errorGeneric'));
     }
   };
 
@@ -62,7 +64,7 @@ export default function MentorProfilePage() {
   if (!mentor) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-600">Mentor not found</p>
+        <p className="text-gray-600">{t('notFound')}</p>
       </div>
     );
   }
@@ -91,23 +93,23 @@ export default function MentorProfilePage() {
                 <span className="text-yellow-500 text-lg">★</span>
                 <span className="ml-1 font-medium">{Number(mentor.averageRating).toFixed(1)}</span>
                 <span className="mx-2">·</span>
-                <span>{mentor.totalSessions} sessions completed</span>
+                <span>{mentor.totalSessions} {t('sessionsCompleted')}</span>
               </div>
               <p className="text-2xl font-bold text-primary-600 mt-2">
-                ${Number(mentor.hourlyRate)}/hour
+                ${Number(mentor.hourlyRate)}{t('perHour')}
               </p>
             </div>
           </div>
 
           {mentor.bio && (
             <div className="mt-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-2">About</h2>
+              <h2 className="text-lg font-semibold text-gray-900 mb-2">{t('bio')}</h2>
               <p className="text-gray-600">{mentor.bio}</p>
             </div>
           )}
 
           <div className="mt-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-2">Subjects</h2>
+            <h2 className="text-lg font-semibold text-gray-900 mb-2">{t('subjects')}</h2>
             <div className="flex flex-wrap gap-2">
               {mentor.subjects.map((subject) => (
                 <span
@@ -123,11 +125,11 @@ export default function MentorProfilePage() {
 
         {user && user.id !== mentor.userId && (
           <div className="bg-white rounded-lg shadow p-8 mb-8">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Book a Session</h2>
+            <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('bookSession')}</h2>
 
             {bookingSuccess && (
               <div className="bg-green-50 border border-green-200 text-green-600 px-4 py-3 rounded mb-4">
-                Session booked successfully! Check your dashboard for details.
+                {t('bookSessionSuccess')}
               </div>
             )}
 
@@ -139,7 +141,7 @@ export default function MentorProfilePage() {
 
             <div className="mb-4">
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Select Date
+                {t('selectDate')}
               </label>
               <input
                 type="date"
@@ -156,7 +158,7 @@ export default function MentorProfilePage() {
             {selectedDate && (
               <div className="mb-4">
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Available Time Slots
+                  {t('availableSlots')}
                 </label>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                   {Object.entries(availabilityByDay).map(([day, slots]) => (
@@ -186,7 +188,7 @@ export default function MentorProfilePage() {
                 onClick={handleBookSession}
                 className="w-full bg-primary-600 text-white py-3 rounded-md font-medium hover:bg-primary-700"
               >
-                Book Session - ${Number(mentor.hourlyRate)}
+                {t('bookFor')} - ${Number(mentor.hourlyRate)}
               </button>
             )}
           </div>
@@ -194,11 +196,11 @@ export default function MentorProfilePage() {
 
         <div className="bg-white rounded-lg shadow p-8">
           <h2 className="text-xl font-semibold text-gray-900 mb-4">
-            Reviews ({mentor.reviews?.length || 0})
+            {t('reviewsTitle')} ({mentor.reviews?.length || 0})
           </h2>
 
           {!mentor.reviews || mentor.reviews.length === 0 ? (
-            <p className="text-gray-500">No reviews yet.</p>
+            <p className="text-gray-500">{t('noReviews')}</p>
           ) : (
             <div className="space-y-4">
               {mentor.reviews.map((review) => (
@@ -206,7 +208,7 @@ export default function MentorProfilePage() {
                   <div className="flex items-center mb-2">
                     <span className="text-yellow-500">{'★'.repeat(review.rating)}</span>
                     <span className="ml-2 text-sm text-gray-500">
-                      by {review.student.firstName}
+                      {t('reviewedBy')} {review.student.firstName}
                     </span>
                   </div>
                   {review.comment && (
