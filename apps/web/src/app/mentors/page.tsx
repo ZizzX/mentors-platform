@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { api, Mentor } from '@/lib/api';
+import { useTranslations } from 'next-intl';
 
 const SUBJECTS = [
   'JavaScript', 'TypeScript', 'React', 'Node.js', 'Python',
@@ -14,6 +15,7 @@ export default function MentorsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [selectedSubject, setSelectedSubject] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
+  const t = useTranslations('mentors');
 
   useEffect(() => {
     fetchMentors();
@@ -38,13 +40,13 @@ export default function MentorsPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Find a Mentor</h1>
+        <h1 className="text-3xl font-bold text-gray-900 mb-8">{t('title')}</h1>
 
         <div className="bg-white rounded-lg shadow p-6 mb-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Subject
+                {t('filter.subject')}
               </label>
               <select
                 value={selectedSubject}
@@ -62,7 +64,7 @@ export default function MentorsPage() {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Max Price ($/hour)
+                {t('filter.maxRate')}
               </label>
               <input
                 type="number"
@@ -116,7 +118,7 @@ export default function MentorsPage() {
                       <span className="text-yellow-500">★</span>
                       <span className="ml-1">{Number(mentor.averageRating).toFixed(1)}</span>
                       <span className="mx-1">·</span>
-                      <span>{mentor.totalSessions} sessions</span>
+                      <span>{mentor.totalSessions} {t('card.sessions')}</span>
                     </div>
                   </div>
                 </div>
@@ -142,7 +144,7 @@ export default function MentorsPage() {
                 </div>
 
                 <div className="text-lg font-semibold text-primary-600">
-                  ${Number(mentor.hourlyRate)}/hour
+                  ${Number(mentor.hourlyRate)}{t('card.perHour')}
                 </div>
               </Link>
             ))}
