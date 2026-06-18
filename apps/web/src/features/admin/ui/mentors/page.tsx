@@ -13,20 +13,23 @@ import {
   Text,
 } from '@mantine/core';
 import { IconSearch, IconTrash, IconEdit } from '@tabler/icons-react';
+import { useTranslations } from 'next-intl';
 import { useAdminMentors, deleteMentor } from '../../api/admin-api';
 import { useRouter } from 'next/navigation';
 import { modals } from '@mantine/modals';
 
 export function MentorsPage() {
+  const t = useTranslations('admin.mentors');
+  const tCommon = useTranslations('common');
   const router = useRouter();
   const [search, setSearch] = useState('');
   const { data: mentors, isLoading, mutate } = useAdminMentors(search || undefined);
 
   const handleDelete = (id: string) => {
     modals.openConfirmModal({
-      title: 'Delete Mentor',
+      title: tCommon('delete'),
       children: <div>Are you sure you want to delete this mentor?</div>,
-      labels: { confirm: 'Delete', cancel: 'Cancel' },
+      labels: { confirm: tCommon('delete'), cancel: tCommon('cancel') },
       confirmProps: { color: 'red' },
       onConfirm: async () => {
         await deleteMentor(id);
@@ -39,10 +42,10 @@ export function MentorsPage() {
 
   return (
     <Stack gap="md">
-      <Title order={2}>Mentors Management</Title>
+      <Title order={2}>{t('title')}</Title>
 
       <TextInput
-        placeholder="Search by name..."
+        placeholder={t('search')}
         leftSection={<IconSearch size={16} />}
         value={search}
         onChange={(e) => setSearch(e.currentTarget.value)}
@@ -51,11 +54,11 @@ export function MentorsPage() {
       <Table striped highlightOnHover>
         <Table.Thead>
           <Table.Tr>
-            <Table.Th>Name</Table.Th>
-            <Table.Th>Rate</Table.Th>
-            <Table.Th>Subjects</Table.Th>
-            <Table.Th>Rating</Table.Th>
-            <Table.Th>Actions</Table.Th>
+            <Table.Th>{t('columns.name')}</Table.Th>
+            <Table.Th>{t('columns.rate')}</Table.Th>
+            <Table.Th>{t('columns.subjects')}</Table.Th>
+            <Table.Th>{t('columns.rating')}</Table.Th>
+            <Table.Th>{t('columns.actions')}</Table.Th>
           </Table.Tr>
         </Table.Thead>
         <Table.Tbody>
@@ -98,7 +101,7 @@ export function MentorsPage() {
 
       {mentors && mentors.length === 0 && (
         <Text c="dimmed" ta="center" py="md">
-          No mentors found
+          {tCommon('noResults')}
         </Text>
       )}
     </Stack>

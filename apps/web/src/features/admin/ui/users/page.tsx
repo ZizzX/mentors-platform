@@ -16,11 +16,15 @@ import {
   Pagination,
 } from '@mantine/core';
 import { IconSearch, IconTrash, IconEdit } from '@tabler/icons-react';
+import { useTranslations } from 'next-intl';
 import { useAdminUsers, deleteUser } from '../../api/admin-api';
 import { useRouter } from 'next/navigation';
 import { modals } from '@mantine/modals';
 
 export function UsersPage() {
+  const t = useTranslations('admin.users');
+  const tCommon = useTranslations('common');
+  const tBooking = useTranslations('booking.status');
   const router = useRouter();
   const [role, setRole] = useState<string | null>(null);
   const [search, setSearch] = useState('');
@@ -29,9 +33,9 @@ export function UsersPage() {
 
   const handleDelete = (id: string) => {
     modals.openConfirmModal({
-      title: 'Delete User',
+      title: tCommon('delete'),
       children: <Text>Are you sure you want to delete this user?</Text>,
-      labels: { confirm: 'Delete', cancel: 'Cancel' },
+      labels: { confirm: tCommon('delete'), cancel: tCommon('cancel') },
       confirmProps: { color: 'red' },
       onConfirm: async () => {
         await deleteUser(id);
@@ -44,17 +48,17 @@ export function UsersPage() {
 
   return (
     <Stack gap="md">
-      <Title order={2}>Users Management</Title>
+      <Title order={2}>{t('title')}</Title>
 
       <Group>
         <TextInput
-          placeholder="Search by name..."
+          placeholder={t('search')}
           leftSection={<IconSearch size={16} />}
           value={search}
           onChange={(e) => setSearch(e.currentTarget.value)}
         />
         <Select
-          placeholder="Filter by role"
+          placeholder={t('filterRole')}
           data={[
             { value: 'student', label: 'Student' },
             { value: 'mentor', label: 'Mentor' },
@@ -69,11 +73,11 @@ export function UsersPage() {
       <Table striped highlightOnHover>
         <Table.Thead>
           <Table.Tr>
-            <Table.Th>Name</Table.Th>
-            <Table.Th>Email</Table.Th>
-            <Table.Th>Role</Table.Th>
-            <Table.Th>Created</Table.Th>
-            <Table.Th>Actions</Table.Th>
+            <Table.Th>{t('columns.name')}</Table.Th>
+            <Table.Th>{t('columns.email')}</Table.Th>
+            <Table.Th>{t('columns.role')}</Table.Th>
+            <Table.Th>{t('columns.created')}</Table.Th>
+            <Table.Th>{t('columns.actions')}</Table.Th>
           </Table.Tr>
         </Table.Thead>
         <Table.Tbody>
@@ -120,7 +124,7 @@ export function UsersPage() {
 
       {users && users.length === 0 && (
         <Text c="dimmed" ta="center" py="md">
-          No users found
+          {tCommon('noResults')}
         </Text>
       )}
     </Stack>

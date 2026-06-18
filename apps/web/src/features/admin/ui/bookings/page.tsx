@@ -11,6 +11,7 @@ import {
   Badge,
 } from '@mantine/core';
 import { IconX, IconCheck } from '@tabler/icons-react';
+import { useTranslations } from 'next-intl';
 import { useAdminBookings, cancelBookingAdmin, updateBookingStatus } from '../../api/admin-api';
 import { modals } from '@mantine/modals';
 import { notifications } from '@mantine/notifications';
@@ -23,14 +24,16 @@ const statusColors: Record<string, string> = {
 };
 
 export function BookingsPage() {
+  const t = useTranslations('admin.bookings');
+  const tStatus = useTranslations('booking.status');
   const [status, setStatus] = useState<string | null>(null);
   const { data: bookings, isLoading, mutate } = useAdminBookings(status || undefined);
 
   const handleCancel = (id: string) => {
     modals.openConfirmModal({
-      title: 'Cancel Booking',
+      title: t('title'),
       children: <div>Are you sure you want to cancel this booking? A refund will be processed.</div>,
-      labels: { confirm: 'Cancel Booking', cancel: 'Keep' },
+      labels: { confirm: tStatus('cancelled'), cancel: 'Keep' },
       confirmProps: { color: 'red' },
       onConfirm: async () => {
         await cancelBookingAdmin(id);
@@ -50,15 +53,15 @@ export function BookingsPage() {
 
   return (
     <Stack gap="md">
-      <Title order={2}>Bookings Management</Title>
+      <Title order={2}>{t('title')}</Title>
 
       <Select
-        placeholder="Filter by status"
+        placeholder={t('filterStatus')}
         data={[
-          { value: 'pending', label: 'Pending' },
-          { value: 'confirmed', label: 'Confirmed' },
-          { value: 'completed', label: 'Completed' },
-          { value: 'cancelled', label: 'Cancelled' },
+          { value: 'pending', label: tStatus('pending') },
+          { value: 'confirmed', label: tStatus('confirmed') },
+          { value: 'completed', label: tStatus('completed') },
+          { value: 'cancelled', label: tStatus('cancelled') },
         ]}
         value={status}
         onChange={setStatus}
@@ -68,13 +71,13 @@ export function BookingsPage() {
       <Table striped highlightOnHover>
         <Table.Thead>
           <Table.Tr>
-            <Table.Th>Student</Table.Th>
-            <Table.Th>Mentor</Table.Th>
-            <Table.Th>Date</Table.Th>
-            <Table.Th>Time</Table.Th>
-            <Table.Th>Amount</Table.Th>
-            <Table.Th>Status</Table.Th>
-            <Table.Th>Actions</Table.Th>
+            <Table.Th>{t('columns.student')}</Table.Th>
+            <Table.Th>{t('columns.mentor')}</Table.Th>
+            <Table.Th>{t('columns.date')}</Table.Th>
+            <Table.Th>{t('columns.time')}</Table.Th>
+            <Table.Th>{t('columns.amount')}</Table.Th>
+            <Table.Th>{t('columns.status')}</Table.Th>
+            <Table.Th>{t('columns.actions')}</Table.Th>
           </Table.Tr>
         </Table.Thead>
         <Table.Tbody>

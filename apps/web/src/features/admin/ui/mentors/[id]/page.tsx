@@ -13,10 +13,14 @@ import {
   Group,
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
+import { useTranslations } from 'next-intl';
 import { useAdminMentor, updateMentor } from '../../../api/admin-api';
 import { notifications } from '@mantine/notifications';
 
 export function MentorDetailPage() {
+  const t = useTranslations('admin.mentors');
+  const tCommon = useTranslations('common');
+  const tMentor = useTranslations('dashboard.mentor.profile');
   const router = useRouter();
   const params = useParams();
   const id = params.id as string;
@@ -59,13 +63,13 @@ export function MentorDetailPage() {
       </Title>
       <form onSubmit={form.onSubmit(handleSubmit)}>
         <Stack gap="md">
-          <Textarea label="Bio" {...form.getInputProps('bio')} />
-          <NumberInput label="Hourly Rate ($)" {...form.getInputProps('hourlyRate')} />
-          <TextInput label="Subjects (comma separated)" {...form.getInputProps('subjects')} />
+          <Textarea label={tMentor('bio')} {...form.getInputProps('bio')} />
+          <NumberInput label={tMentor('hourlyRate')} {...form.getInputProps('hourlyRate')} />
+          <TextInput label={tMentor('subjects')} {...form.getInputProps('subjects')} />
           <Group>
-            <Button type="submit">Save Changes</Button>
+            <Button type="submit">{tCommon('save')}</Button>
             <Button variant="subtle" onClick={() => router.push('/admin/mentors')}>
-              Cancel
+              {tCommon('cancel')}
             </Button>
           </Group>
         </Stack>

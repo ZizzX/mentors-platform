@@ -12,11 +12,15 @@ import {
   Group,
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
+import { useTranslations } from 'next-intl';
 import { useAdminUser, updateUser } from '../../../api/admin-api';
 import { notifications } from '@mantine/notifications';
 import { AdminUser } from '../../../model/types';
 
 export function UserDetailPage() {
+  const t = useTranslations('admin.users');
+  const tCommon = useTranslations('common');
+  const tRegister = useTranslations('auth.register');
   const router = useRouter();
   const params = useParams();
   const id = params.id as string;
@@ -55,11 +59,11 @@ export function UserDetailPage() {
       <Title order={3} mb="md">Edit User</Title>
       <form onSubmit={form.onSubmit(handleSubmit)}>
         <Stack gap="md">
-          <TextInput label="First Name" {...form.getInputProps('firstName')} />
-          <TextInput label="Last Name" {...form.getInputProps('lastName')} />
-          <TextInput label="Email" {...form.getInputProps('email')} />
+          <TextInput label={tRegister('firstName')} {...form.getInputProps('firstName')} />
+          <TextInput label={tRegister('lastName')} {...form.getInputProps('lastName')} />
+          <TextInput label={tRegister('email')} {...form.getInputProps('email')} />
           <Select
-            label="Role"
+            label={t('columns.role')}
             data={[
               { value: 'student', label: 'Student' },
               { value: 'mentor', label: 'Mentor' },
@@ -68,9 +72,9 @@ export function UserDetailPage() {
             {...form.getInputProps('role')}
           />
           <Group>
-            <Button type="submit">Save Changes</Button>
+            <Button type="submit">{tCommon('save')}</Button>
             <Button variant="subtle" onClick={() => router.push('/admin/users')}>
-              Cancel
+              {tCommon('cancel')}
             </Button>
           </Group>
         </Stack>
