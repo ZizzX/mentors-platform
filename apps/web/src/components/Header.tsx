@@ -2,9 +2,12 @@
 
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
+import { useTranslations } from 'next-intl';
+import LanguageSwitcher from './LanguageSwitcher';
 
 export default function Header() {
   const { user, logout } = useAuth();
+  const t = useTranslations('nav');
 
   return (
     <header className="bg-white shadow">
@@ -19,7 +22,7 @@ export default function Header() {
               href="/mentors"
               className="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium"
             >
-              Browse Mentors
+              {t('mentors')}
             </Link>
 
             {user ? (
@@ -28,13 +31,13 @@ export default function Header() {
                   href="/become-mentor"
                   className="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium"
                 >
-                  Become a Mentor
+                  {t('becomeMentor')}
                 </Link>
                 <Link
                   href={user.role === 'mentor' ? '/mentor-dashboard' : '/dashboard'}
                   className="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium"
                 >
-                  Dashboard
+                  {t('dashboard')}
                 </Link>
                 <div className="flex items-center space-x-3">
                   <span className="text-sm text-gray-600">
@@ -44,7 +47,7 @@ export default function Header() {
                     onClick={logout}
                     className="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium"
                   >
-                    Logout
+                    {t('logout')}
                   </button>
                 </div>
               </>
@@ -54,16 +57,17 @@ export default function Header() {
                   href="/auth/login"
                   className="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium"
                 >
-                  Login
+                  {t('login')}
                 </Link>
                 <Link
                   href="/auth/register"
                   className="bg-primary-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-primary-700"
                 >
-                  Register
+                  {t('register')}
                 </Link>
               </>
             )}
+            <LanguageSwitcher />
           </nav>
         </div>
       </div>
