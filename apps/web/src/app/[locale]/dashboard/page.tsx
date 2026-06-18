@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { api, Booking } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
 
@@ -16,6 +17,7 @@ export default function DashboardPage() {
   const { user, isLoading: authLoading } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const t = useTranslations('dashboard.student');
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [paymentStatus, setPaymentStatus] = useState<string | null>(null);
@@ -23,12 +25,12 @@ export default function DashboardPage() {
   useEffect(() => {
     const payment = searchParams.get('payment');
     if (payment === 'success') {
-      setPaymentStatus('Payment successful! Your booking is now confirmed.');
+      setPaymentStatus(t('paymentSuccess'));
       fetchBookings();
     } else if (payment === 'cancelled') {
-      setPaymentStatus('Payment was cancelled. Please try again.');
+      setPaymentStatus(t('paymentCancelled'));
     }
-  }, [searchParams]);
+  }, [searchParams, t]);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -88,37 +90,37 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+          <h1 className="text-3xl font-bold text-gray-900">{t('title')}</h1>
           <p className="mt-2 text-gray-600">
-            Welcome back, {user.firstName}!
+            {t('welcome', { name: user.firstName })}
           </p>
         </div>
 
         {paymentStatus && (
-          <div className={`mb-6 p-4 rounded-lg ${paymentStatus.includes('successful') ? 'bg-green-50 border border-green-200 text-green-700' : 'bg-yellow-50 border border-yellow-200 text-yellow-700'}`}>
+          <div className={`mb-6 p-4 rounded-lg ${paymentStatus.includes('успешно') ? 'bg-green-50 border border-green-200 text-green-700' : 'bg-yellow-50 border border-yellow-200 text-yellow-700'}`}>
             {paymentStatus}
           </div>
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <div className="bg-white rounded-lg shadow p-6">
-            <h3 className="text-lg font-semibold text-gray-900">Total Bookings</h3>
+            <h3 className="text-lg font-semibold text-gray-900">{t('totalBookings')}</h3>
             <p className="text-3xl font-bold text-primary-600 mt-2">{bookings.length}</p>
           </div>
           <div className="bg-white rounded-lg shadow p-6">
-            <h3 className="text-lg font-semibold text-gray-900">Pending</h3>
+            <h3 className="text-lg font-semibold text-gray-900">{t('pending')}</h3>
             <p className="text-3xl font-bold text-yellow-600 mt-2">
               {bookings.filter((b) => b.status === 'pending').length}
             </p>
           </div>
           <div className="bg-white rounded-lg shadow p-6">
-            <h3 className="text-lg font-semibold text-gray-900">Upcoming</h3>
+            <h3 className="text-lg font-semibold text-gray-900">{t('upcoming')}</h3>
             <p className="text-3xl font-bold text-green-600 mt-2">
               {bookings.filter((b) => b.status === 'confirmed').length}
             </p>
           </div>
           <div className="bg-white rounded-lg shadow p-6">
-            <h3 className="text-lg font-semibold text-gray-900">Completed</h3>
+            <h3 className="text-lg font-semibold text-gray-900">{t('completed')}</h3>
             <p className="text-3xl font-bold text-blue-600 mt-2">
               {bookings.filter((b) => b.status === 'completed').length}
             </p>
@@ -127,7 +129,7 @@ export default function DashboardPage() {
 
         <div className="bg-white rounded-lg shadow">
           <div className="px-6 py-4 border-b border-gray-200">
-            <h2 className="text-xl font-semibold text-gray-900">Your Bookings</h2>
+            <h2 className="text-xl font-semibold text-gray-900">{t('yourBookings')}</h2>
           </div>
 
           {isLoading ? (
@@ -136,9 +138,9 @@ export default function DashboardPage() {
             </div>
           ) : bookings.length === 0 ? (
             <div className="p-6 text-center text-gray-500">
-              <p>No bookings yet.</p>
+              <p>{t('noBookings')}</p>
               <a href="/mentors" className="text-primary-600 hover:text-primary-500 mt-2 inline-block">
-                Browse mentors to get started
+                {t('browseMentors')}
               </a>
             </div>
           ) : (
@@ -147,19 +149,19 @@ export default function DashboardPage() {
                 <thead className="bg-gray-50">
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Mentor
+                      {t('columns.mentor')}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Date & Time
+                      {t('columns.dateTime')}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Status
+                      {t('columns.status')}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Amount
+                      {t('columns.amount')}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Actions
+                      {t('columns.actions')}
                     </th>
                   </tr>
                 </thead>
@@ -192,13 +194,13 @@ export default function DashboardPage() {
                               onClick={() => handlePayNow(booking.id)}
                               className="bg-primary-600 text-white px-3 py-1 rounded text-sm hover:bg-primary-700"
                             >
-                              Pay Now
+                              {t('payNow')}
                             </button>
                             <button
                               onClick={() => handleCancelBooking(booking.id)}
                               className="text-red-600 hover:text-red-900"
                             >
-                              Cancel
+                              {t('cancel')}
                             </button>
                           </>
                         )}
@@ -207,7 +209,7 @@ export default function DashboardPage() {
                             onClick={() => handleCancelBooking(booking.id)}
                             className="text-red-600 hover:text-red-900"
                           >
-                            Cancel
+                            {t('cancel')}
                           </button>
                         )}
                       </td>

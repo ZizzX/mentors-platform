@@ -67,12 +67,63 @@
   "dashboard": {
     "student": {
       "title": "Панель студента",
+      "welcome": "С возвращением, {name}!",
+      "paymentSuccess": "Оплата прошла успешно! Ваше бронирование подтверждено.",
+      "paymentCancelled": "Оплата отменена. Пожалуйста, попробуйте снова.",
+      "totalBookings": "Всего бронирований",
+      "pending": "Ожидает",
+      "upcoming": "Предстоящие",
+      "completed": "Завершено",
+      "yourBookings": "Ваши бронирования",
+      "noBookings": "У вас пока нет бронирований",
+      "browseMentors": "Найти менторов",
+      "columns": {
+        "mentor": "Ментор",
+        "dateTime": "Дата и время",
+        "status": "Статус",
+        "amount": "Сумма",
+        "actions": "Действия"
+      },
+      "payNow": "Оплатить",
+      "cancel": "Отмена",
       "upcomingBookings": "Предстоящие бронирования",
-      "pastBookings": "Прошлые бронирования",
-      "noBookings": "У вас пока нет бронирований"
+      "pastBookings": "Прошлые бронирования"
     },
     "mentor": {
       "title": "Панель ментора",
+      "welcome": "С возвращением, {name}!",
+      "totalEarnings": "Общий заработок",
+      "pending": "Ожидает",
+      "upcoming": "Предстоящие",
+      "completed": "Завершено",
+      "rating": "Рейтинг",
+      "noMentorProfile": "У вас еще нет профиля ментора.",
+      "becomeMentor": "Стать ментором",
+      "bookings": {
+        "title": "Бронирования",
+        "noBookings": "Пока нет бронирований. Студенты смогут записаться к вам на сессии.",
+        "date": "Дата:",
+        "time": "Время:",
+        "amount": "Сумма:",
+        "accept": "Принять",
+        "decline": "Отклонить",
+        "markCompleted": "Завершить"
+      },
+      "availability": {
+        "title": "Ваше расписание",
+        "noSlots": "Слоты не заданы.",
+        "contactSupport": "Для обновления расписания, пожалуйста, обратитесь в поддержку или отредактируйте профиль."
+      },
+      "profile": {
+        "title": "Ваш профиль ментора",
+        "bio": "О себе",
+        "noBio": "Описание не указано.",
+        "hourlyRate": "Ставка в час",
+        "subjects": "Предметы",
+        "stats": "Статистика",
+        "totalSessions": "Всего сессий",
+        "averageRating": "Средний рейтинг"
+      },
       "pendingBookings": "Ожидающие бронирования",
       "completedBookings": "Завершенные сессии",
       "noBookings": "Пока нет бронирований"

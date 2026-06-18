@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { api, Booking, Mentor } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
 
@@ -17,6 +18,7 @@ const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 export default function MentorDashboardPage() {
   const { user, isLoading: authLoading } = useAuth();
   const router = useRouter();
+  const t = useTranslations('dashboard.mentor');
   const [mentor, setMentor] = useState<Mentor | null>(null);
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -78,9 +80,9 @@ export default function MentorDashboardPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <p className="text-gray-600 mb-4">You don&apos;t have a mentor profile yet.</p>
+          <p className="text-gray-600 mb-4">{t('noMentorProfile')}</p>
           <a href="/become-mentor" className="text-primary-600 hover:text-primary-500">
-            Become a Mentor
+            {t('becomeMentor')}
           </a>
         </div>
       </div>
@@ -97,30 +99,30 @@ export default function MentorDashboardPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Mentor Dashboard</h1>
-            <p className="mt-1 text-gray-600">Welcome back, {user.firstName}!</p>
+            <h1 className="text-3xl font-bold text-gray-900">{t('title')}</h1>
+            <p className="mt-1 text-gray-600">{t('welcome', { name: user.firstName })}</p>
           </div>
           <div className="text-right">
             <p className="text-2xl font-bold text-primary-600">${totalEarnings}</p>
-            <p className="text-sm text-gray-500">Total Earnings</p>
+            <p className="text-sm text-gray-500">{t('totalEarnings')}</p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
           <div className="bg-white rounded-lg shadow p-4">
-            <p className="text-sm text-gray-500">Pending</p>
+            <p className="text-sm text-gray-500">{t('pending')}</p>
             <p className="text-2xl font-bold text-yellow-600">{pendingBookings.length}</p>
           </div>
           <div className="bg-white rounded-lg shadow p-4">
-            <p className="text-sm text-gray-500">Upcoming</p>
+            <p className="text-sm text-gray-500">{t('upcoming')}</p>
             <p className="text-2xl font-bold text-green-600">{confirmedBookings.length}</p>
           </div>
           <div className="bg-white rounded-lg shadow p-4">
-            <p className="text-sm text-gray-500">Completed</p>
+            <p className="text-sm text-gray-500">{t('completed')}</p>
             <p className="text-2xl font-bold text-blue-600">{completedBookings.length}</p>
           </div>
           <div className="bg-white rounded-lg shadow p-4">
-            <p className="text-sm text-gray-500">Rating</p>
+            <p className="text-sm text-gray-500">{t('rating')}</p>
             <p className="text-2xl font-bold text-gray-900">
               ★ {Number(mentor.averageRating).toFixed(1)}
             </p>
@@ -154,10 +156,10 @@ export default function MentorDashboardPage() {
           <div className="p-6">
             {activeTab === 'bookings' && (
               <div>
-                <h2 className="text-lg font-semibold mb-4">Bookings</h2>
+                <h2 className="text-lg font-semibold mb-4">{t('bookings.title')}</h2>
 
                 {bookings.length === 0 ? (
-                  <p className="text-gray-500">No bookings yet. Students will be able to book sessions with you.</p>
+                  <p className="text-gray-500">{t('bookings.noBookings')}</p>
                 ) : (
                   <div className="space-y-4">
                     {bookings.map((booking) => (
@@ -179,13 +181,13 @@ export default function MentorDashboardPage() {
                             </div>
                             <div className="mt-3 ml-13">
                               <p className="text-sm text-gray-600">
-                                <span className="font-medium">Date:</span> {booking.date}
+                                <span className="font-medium">{t('bookings.date')}</span> {booking.date}
                               </p>
                               <p className="text-sm text-gray-600">
-                                <span className="font-medium">Time:</span> {booking.startTime} - {booking.endTime}
+                                <span className="font-medium">{t('bookings.time')}</span> {booking.startTime} - {booking.endTime}
                               </p>
                               <p className="text-sm text-gray-600">
-                                <span className="font-medium">Amount:</span> ${booking.totalAmount}
+                                <span className="font-medium">{t('bookings.amount')}</span> ${booking.totalAmount}
                               </p>
                             </div>
                           </div>
@@ -203,13 +205,13 @@ export default function MentorDashboardPage() {
                               onClick={() => handleBookingStatus(booking.id, 'confirmed')}
                               className="px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-md hover:bg-green-700"
                             >
-                              Accept
+                              {t('bookings.accept')}
                             </button>
                             <button
                               onClick={() => handleBookingStatus(booking.id, 'cancelled')}
                               className="px-4 py-2 bg-red-600 text-white text-sm font-medium rounded-md hover:bg-red-700"
                             >
-                              Decline
+                              {t('bookings.decline')}
                             </button>
                           </div>
                         )}
@@ -220,7 +222,7 @@ export default function MentorDashboardPage() {
                               onClick={() => handleCompleteBooking(booking.id)}
                               className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700"
                             >
-                              Mark as Completed
+                              {t('bookings.markCompleted')}
                             </button>
                           </div>
                         )}
@@ -233,10 +235,10 @@ export default function MentorDashboardPage() {
 
             {activeTab === 'availability' && (
               <div>
-                <h2 className="text-lg font-semibold mb-4">Your Availability</h2>
+                <h2 className="text-lg font-semibold mb-4">{t('availability.title')}</h2>
 
                 {mentor.availability.length === 0 ? (
-                  <p className="text-gray-500">No availability slots set.</p>
+                  <p className="text-gray-500">{t('availability.noSlots')}</p>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {mentor.availability.map((slot) => (
@@ -252,7 +254,7 @@ export default function MentorDashboardPage() {
 
                 <div className="mt-6 p-4 bg-blue-50 rounded-lg">
                   <p className="text-sm text-blue-800">
-                    To update your availability, please contact support or edit your profile.
+                    {t('availability.contactSupport')}
                   </p>
                 </div>
               </div>
@@ -260,21 +262,21 @@ export default function MentorDashboardPage() {
 
             {activeTab === 'profile' && (
               <div>
-                <h2 className="text-lg font-semibold mb-4">Your Mentor Profile</h2>
+                <h2 className="text-lg font-semibold mb-4">{t('profile.title')}</h2>
 
                 <div className="space-y-4">
                   <div>
-                    <label className="text-sm font-medium text-gray-500">Bio</label>
-                    <p className="mt-1 text-gray-900">{mentor.bio || 'No bio provided.'}</p>
+                    <label className="text-sm font-medium text-gray-500">{t('profile.bio')}</label>
+                    <p className="mt-1 text-gray-900">{mentor.bio || t('profile.noBio')}</p>
                   </div>
 
                   <div>
-                    <label className="text-sm font-medium text-gray-500">Hourly Rate</label>
+                    <label className="text-sm font-medium text-gray-500">{t('profile.hourlyRate')}</label>
                     <p className="mt-1 text-gray-900">${Number(mentor.hourlyRate)}/hour</p>
                   </div>
 
                   <div>
-                    <label className="text-sm font-medium text-gray-500">Subjects</label>
+                    <label className="text-sm font-medium text-gray-500">{t('profile.subjects')}</label>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {mentor.subjects.map((subject) => (
                         <span key={subject} className="px-3 py-1 bg-primary-50 text-primary-700 rounded-full text-sm">
@@ -285,15 +287,15 @@ export default function MentorDashboardPage() {
                   </div>
 
                   <div>
-                    <label className="text-sm font-medium text-gray-500">Stats</label>
+                    <label className="text-sm font-medium text-gray-500">{t('profile.stats')}</label>
                     <div className="mt-2 grid grid-cols-2 gap-4">
                       <div>
                         <p className="text-2xl font-bold text-gray-900">{mentor.totalSessions}</p>
-                        <p className="text-sm text-gray-500">Total Sessions</p>
+                        <p className="text-sm text-gray-500">{t('profile.totalSessions')}</p>
                       </div>
                       <div>
                         <p className="text-2xl font-bold text-gray-900">★ {Number(mentor.averageRating).toFixed(1)}</p>
-                        <p className="text-sm text-gray-500">Average Rating</p>
+                        <p className="text-sm text-gray-500">{t('profile.averageRating')}</p>
                       </div>
                     </div>
                   </div>
