@@ -67,12 +67,63 @@
   "dashboard": {
     "student": {
       "title": "Студент панелі",
+      "welcome": "Қайта келдіңіз, {name}!",
+      "paymentSuccess": "Төлем сәтті өтті! Брондауыңыз расталды.",
+      "paymentCancelled": "Төлем бас тартылды. Қайта байқап көріңіз.",
+      "totalBookings": "Барлық брондаулар",
+      "pending": "Күтуде",
+      "upcoming": "Алдағы",
+      "completed": "Аяқталған",
+      "yourBookings": "Сіздің брондауларыңыз",
+      "noBookings": "Әлі брондаулар жоқ",
+      "browseMentors": "Менторларды қарау",
+      "columns": {
+        "mentor": "Ментор",
+        "dateTime": "Күні мен уақыты",
+        "status": "Мәртебе",
+        "amount": "Сомасы",
+        "actions": "Әрекеттер"
+      },
+      "payNow": "Төлеу",
+      "cancel": "Бас тарту",
       "upcomingBookings": "Алдағы брондаулар",
-      "pastBookings": "Өткен брондаулар",
-      "noBookings": "Әлі брондаулар жоқ"
+      "pastBookings": "Өткен брондаулар"
     },
     "mentor": {
       "title": "Ментор панелі",
+      "welcome": "Қайта келдіңіз, {name}!",
+      "totalEarnings": "Жалпы табыс",
+      "pending": "Күтуде",
+      "upcoming": "Алдағы",
+      "completed": "Аяқталған",
+      "rating": "Рейтинг",
+      "noMentorProfile": "Сіздің әлі ментор профиліңіз жоқ.",
+      "becomeMentor": "Ментор болу",
+      "bookings": {
+        "title": "Брондаулар",
+        "noBookings": "Әлі брондаулар жоқ. Студенттер сізбен сессияға жазыла алады.",
+        "date": "Күні:",
+        "time": "Уақыты:",
+        "amount": "Сомасы:",
+        "accept": "Қабылдау",
+        "decline": "Бас тарту",
+        "markCompleted": "Аяқталған деп белгілеу"
+      },
+      "availability": {
+        "title": "Сіздің кестеңіз",
+        "noSlots": "Уақыт слоттары орнатылмаған.",
+        "contactSupport": "Кестеңізді жаңарту үшін қолдау қызметіне хабарласыңыз немесе профиліңізді өзгертіңіз."
+      },
+      "profile": {
+        "title": "Сіздің ментор профиліңіз",
+        "bio": "Туралы",
+        "noBio": "Сипаттама жоқ.",
+        "hourlyRate": "Сағаттық ставка",
+        "subjects": "Пәндер",
+        "stats": "Статистика",
+        "totalSessions": "Барлық сессиялар",
+        "averageRating": "Орташа рейтинг"
+      },
       "pendingBookings": "Күтудегі брондаулар",
       "completedBookings": "Аяқталған сессиялар",
       "noBookings": "Әлі брондаулар жоқ"
@@ -143,6 +194,17 @@
     "subjects": "Пәндер",
     "availability": "Кесте",
     "reviews": "Пікірлер",
-    "noReviews": "Әлі пікірлер жоқ"
+    "noReviews": "Әлі пікірлер жоқ",
+    "notFound": "Ментор табылмады",
+    "sessionsCompleted": "сессия аяқталды",
+    "perHour": "/сағат",
+    "bookSession": "Сессияға жазылу",
+    "bookSessionSuccess": "Сессия сәтті брондалды! Панельді қараңыз.",
+    "selectDate": "Күнді таңдаңыз",
+    "availableSlots": "Қол жетімді уақыт слоттары",
+    "bookFor": "Брондау",
+    "reviewsTitle": "Пікірлер",
+    "reviewedBy": "авторы",
+    "errorGeneric": "Сессияны брондау сәтсіз аяқталды"
   }
 }

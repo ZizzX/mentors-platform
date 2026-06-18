@@ -67,12 +67,63 @@
   "dashboard": {
     "student": {
       "title": "Student Dashboard",
+      "welcome": "Welcome back, {name}!",
+      "paymentSuccess": "Payment successful! Your booking is confirmed.",
+      "paymentCancelled": "Payment cancelled. Please try again.",
+      "totalBookings": "Total Bookings",
+      "pending": "Pending",
+      "upcoming": "Upcoming",
+      "completed": "Completed",
+      "yourBookings": "Your Bookings",
+      "noBookings": "No bookings yet",
+      "browseMentors": "Browse Mentors",
+      "columns": {
+        "mentor": "Mentor",
+        "dateTime": "Date & Time",
+        "status": "Status",
+        "amount": "Amount",
+        "actions": "Actions"
+      },
+      "payNow": "Pay Now",
+      "cancel": "Cancel",
       "upcomingBookings": "Upcoming Bookings",
-      "pastBookings": "Past Bookings",
-      "noBookings": "No bookings yet"
+      "pastBookings": "Past Bookings"
     },
     "mentor": {
       "title": "Mentor Dashboard",
+      "welcome": "Welcome back, {name}!",
+      "totalEarnings": "Total Earnings",
+      "pending": "Pending",
+      "upcoming": "Upcoming",
+      "completed": "Completed",
+      "rating": "Rating",
+      "noMentorProfile": "You don't have a mentor profile yet.",
+      "becomeMentor": "Become a Mentor",
+      "bookings": {
+        "title": "Bookings",
+        "noBookings": "No bookings yet. Students will be able to book sessions with you.",
+        "date": "Date:",
+        "time": "Time:",
+        "amount": "Amount:",
+        "accept": "Accept",
+        "decline": "Decline",
+        "markCompleted": "Mark Completed"
+      },
+      "availability": {
+        "title": "Your Availability",
+        "noSlots": "No time slots set.",
+        "contactSupport": "To update your availability, please contact support or edit your profile."
+      },
+      "profile": {
+        "title": "Your Mentor Profile",
+        "bio": "Bio",
+        "noBio": "No bio provided.",
+        "hourlyRate": "Hourly Rate",
+        "subjects": "Subjects",
+        "stats": "Statistics",
+        "totalSessions": "Total Sessions",
+        "averageRating": "Average Rating"
+      },
       "pendingBookings": "Pending Bookings",
       "completedBookings": "Completed Sessions",
       "noBookings": "No bookings yet"
